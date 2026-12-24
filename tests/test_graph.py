@@ -155,3 +155,10 @@ def test_thread_cannot_be_used_by_another_user():
     run(g, "A", "alice", FULL_REQ)
     with pytest.raises(PermissionError):
         run(g, "A", "mallory", Command(resume="כן"))
+
+
+def test_live_summary_runs_all_paths(capsys):
+    from src.live import paths_summary
+    rows = paths_summary()
+    assert [r["path"][:2] for r in rows] == ["1.", "2.", "3א", "3ב", "4."]
+    assert "RES-104" in rows[0]["reply"] and "max_steps" in rows[4]["flow"]
